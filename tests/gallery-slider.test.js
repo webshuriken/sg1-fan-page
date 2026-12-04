@@ -105,7 +105,7 @@ describe('wsGallerySlider', () => {
 
   test('should attach event listeners to slide buttons', () => {
     const slideButtons = document.querySelectorAll('.vehicles-slide__btns');
-    
+
     wsGallerySlider();
 
     // Verify buttons have event listeners by checking they respond to clicks
