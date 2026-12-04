@@ -37,12 +37,12 @@
     "gulp": "^5.0.1",
     "gulp-cli": "^3.1.0",
     "gulp-eslint-new": "^2.6.2",
-    "gulp-imagemin": "^9.0.0",
     "gulp-postcss": "^10.0.0",
     "gulp-prettier": "^7.0.0",
     "gulp-replace": "^1.1.4",
     "gulp-terser": "^2.1.0",
-    "reload": "^3.2.1"
+    "reload": "^3.2.1",
+    "sharp": "^0.35.6"
   },
   "broswerslist": [
     "defaults"

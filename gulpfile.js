@@ -1,7 +1,8 @@
 import prettier from "gulp-prettier";
 import pkg from "gulp";
 import replace from 'gulp-replace';
-import imagemin from "gulp-imagemin";
+import sharp from "sharp";
+import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 // css
 import postcss from "gulp-postcss";
 import autoprefixer from "autoprefixer";
@@ -49,13 +50,22 @@ function javascript() {
     .pipe(dest("dist/js", { sourcemaps: "." }))
 }
 
-// minify images used on the site
-function minifyImages() {
-  return src("images/*.webp")
-    .pipe(dest("dist/images"))
-    .pipe(src(["images/*", "!images/*.webp", "!images/screenshot"]))
-    .pipe(imagemin())
-    .pipe(dest("dist/images"))
+// copy images, re-encoding jpegs with mozjpeg when that makes them smaller
+async function minifyImages() {
+  await mkdir("dist/images", { recursive: true });
+  for (const entry of await readdir("images", { withFileTypes: true })) {
+    const from = `images/${entry.name}`;
+    const to = `dist/images/${entry.name}`;
+    if (entry.isDirectory()) {
+      continue;
+    } else if (/\.jpe?g$/i.test(entry.name)) {
+      const original = await readFile(from);
+      const optimised = await sharp(original).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
+      await writeFile(to, optimised.length < original.length ? optimised : original);
+    } else {
+      await cp(from, to);
+    }
+  }
 }
 
 // build the site
