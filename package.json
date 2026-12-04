@@ -41,7 +41,6 @@
     "gulp-postcss": "^10.0.0",
     "gulp-prettier": "^7.0.0",
     "gulp-replace": "^1.1.4",
-    "gulp-sourcemaps": "^3.0.0",
     "gulp-terser": "^2.1.0",
     "reload": "^3.2.1"
   },

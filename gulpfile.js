@@ -1,6 +1,5 @@
 import prettier from "gulp-prettier";
 import pkg from "gulp";
-import sourcemaps from "gulp-sourcemaps";
 import replace from 'gulp-replace';
 import imagemin from "gulp-imagemin";
 // css
@@ -38,20 +37,16 @@ function html() {
 
 // improve browser support and minify
 function css() {
-  return src("app/css/styles.css")
-    .pipe(sourcemaps.init())
+  return src("app/css/styles.css", { sourcemaps: true })
     .pipe(postcss([autoprefixer(), cssnano()]))
-    .pipe(sourcemaps.write("."))
-    .pipe(dest("dist/css"))
+    .pipe(dest("dist/css", { sourcemaps: "." }))
 }
 
 // lets take terser and minify the js
 function javascript() {
-  return src("app/js/*.js")
-    .pipe(sourcemaps.init())
+  return src("app/js/*.js", { sourcemaps: true })
     .pipe(terser())
-    .pipe(sourcemaps.write("."))
-    .pipe(dest("dist/js"))
+    .pipe(dest("dist/js", { sourcemaps: "." }))
 }
 
 // minify images used on the site
